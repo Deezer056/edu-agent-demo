@@ -62,6 +62,8 @@ export async function runAgent(opts: {
     messages: opts.messages,
     tools: aiTools,
     stopWhen: stepCountIs(6),
+    // One quick retry per model; if it is still busy, the route falls back to the next model.
+    maxRetries: 1,
   });
 
   return {
