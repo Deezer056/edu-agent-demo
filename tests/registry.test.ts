@@ -38,6 +38,7 @@ describe("model fallback", async () => {
   it("treats overload and rate limits as temporary", () => {
     expect(isTemporaryError(new Error("This model is currently experiencing high demand"))).toBe(true);
     expect(isTemporaryError(new Error("429 RESOURCE_EXHAUSTED"))).toBe(true);
+    expect(isTemporaryError(new Error("This model models/x is no longer available to new users"))).toBe(true);
     expect(isTemporaryError(new Error("Invalid API key"))).toBe(false);
   });
 });

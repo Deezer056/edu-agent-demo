@@ -13,10 +13,10 @@ export function getModels(): LanguageModel[] {
   return names.length ? names.map((n) => getModel(n)) : [getModel()];
 }
 
-/** True for temporary provider errors (overloaded, rate-limited) worth falling back on. */
+/** True for provider errors worth trying the next model for: overloaded, rate-limited, or model retired/not found. */
 export function isTemporaryError(e: unknown): boolean {
   const text = e instanceof Error ? `${e.message} ${String((e as { cause?: unknown }).cause ?? "")}` : String(e);
-  return /high demand|overloaded|unavailable|rate limit|resource_exhausted|429|503|529/i.test(text);
+  return /high demand|overloaded|unavailable|rate limit|resource_exhausted|no longer available|not found|not supported|429|404|503|529/i.test(text);
 }
 
 /** A thin model layer: switch provider with AI_PROVIDER, no other code changes. */
