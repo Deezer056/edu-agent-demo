@@ -1,0 +1,36 @@
+{
+  "name": "edu-agent-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype: an AI assistant that acts on app data safely — tool registry, confirm-before-write, task state, audit log and Supabase RLS.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint:design": "node scripts/check-design.mjs",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint:design && npm run test"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "2.0.117",
+    "@ai-sdk/google": "2.0.115",
+    "@ai-sdk/openai": "2.0.145",
+    "@supabase/ssr": "0.6.1",
+    "@supabase/supabase-js": "^2.49.0",
+    "ai": "5.0.295",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4.1.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

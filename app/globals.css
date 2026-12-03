@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/*
+  Design tokens: the ONLY place colours, radii and fonts are defined.
+  Components use token classes (bg-surface, text-muted, border-line, ...).
+  scripts/check-design.mjs fails CI if a component uses raw colours instead.
+*/
+@theme {
+  --color-canvas: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-line: #e3e6ee;
+  --color-ink: #161a26;
+  --color-muted: #5d6478;
+  --color-brand: #3d5afe;
+  --color-brand-soft: #eef1ff;
+  --color-good: #12805c;
+  --color-good-soft: #e6f6ef;
+  --color-warn: #a15c00;
+  --color-warn-soft: #fff4e0;
+  --color-bad: #c4314b;
+  --color-bad-soft: #fdecef;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
