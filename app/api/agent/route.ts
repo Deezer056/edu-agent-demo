@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getModel } from "@/lib/agent/model";
+import { getModels, isTemporaryError } from "@/lib/agent/model";
 import { runAgent } from "@/lib/agent/run";
 import { requireUser } from "@/lib/auth";
 
@@ -26,12 +26,23 @@ export async function POST(req: Request) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
   try {
-    const run = await runAgent({
-      ctx: { db, userId },
-      model: getModel(),
-      messages: [...history, { role: "user", content: message }],
-      skipAppChecks: process.env.DEMO_SKIP_APP_CHECKS === "true",
-    });
+    // Try each configured model in turn; move on only for temporary provider errors.
+    const models = getModels();
+    let run: Awaited<ReturnType<typeof runAgent>> | undefined;
+    for (const [i, model] of models.entries()) {
+      try {
+        run = await runAgent({
+          ctx: { db, userId },
+          model,
+          messages: [...history, { role: "user", content: message }],
+          skipAppChecks: process.env.DEMO_SKIP_APP_CHECKS === "true",
+        });
+        break;
+      } catch (e) {
+        if (i === models.length - 1 || !isTemporaryError(e)) throw e;
+      }
+    }
+    if (!run) throw new Error("No model available");
 
     // Refusals at proposal time are audited too.
     for (const d of run.denied) {

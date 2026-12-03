@@ -32,3 +32,12 @@ describe("tool registry", () => {
     expect(t.input.safeParse({ id: crypto.randomUUID(), expectedVersion: 1, title: "New title" }).success).toBe(true);
   });
 });
+
+describe("model fallback", async () => {
+  const { isTemporaryError } = await import("@/lib/agent/model");
+  it("treats overload and rate limits as temporary", () => {
+    expect(isTemporaryError(new Error("This model is currently experiencing high demand"))).toBe(true);
+    expect(isTemporaryError(new Error("429 RESOURCE_EXHAUSTED"))).toBe(true);
+    expect(isTemporaryError(new Error("Invalid API key"))).toBe(false);
+  });
+});
