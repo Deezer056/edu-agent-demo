@@ -21,7 +21,7 @@ npm install
 
 **2. Create a Supabase project** (free) at supabase.com. Then:
 
-- **SQL Editor:** paste and run `supabase/migrations/20261203000000_init.sql`
+- **SQL Editor:** paste and run `supabase/migrations/20261203000000_init.sql`, then `supabase/migrations/20261203000100_grants.sql`
 - **Authentication → Users → Add user**, with "Auto confirm" ticked. Create:
   - `teacher.a@demo.school`
   - `teacher.b@demo.school`
