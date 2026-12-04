@@ -111,7 +111,7 @@ export function Workspace() {
     <div className="mx-auto flex max-w-7xl flex-col gap-4 p-4 lg:h-screen">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-semibold">Lesson Planner · AI assistant demo</h1>
+          <h1 className="text-lg font-semibold text-[#e11d48]">Lesson Planner · AI assistant demo</h1>
           <p className="text-sm text-muted">
             {state?.me ? `${state.me.full_name} · ${state.me.role} · ${state.me.schools?.name ?? ""}` : "Loading…"}
           </p>
